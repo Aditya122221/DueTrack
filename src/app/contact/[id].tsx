@@ -393,16 +393,16 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.md,
   },
   summaryCard: {
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.lg,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
   },
   balanceCaption: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 10,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1.2,
   },
   heroAmountRow: {
@@ -413,7 +413,7 @@ const styles = StyleSheet.create({
   heroCurrency: {
     fontFamily: Typography.brand,
     fontSize: 22,
-    color: Colors.champagneLight,
+    color: Colors.textPrimary,
     marginRight: 4,
   },
   heroAmount: {
@@ -499,9 +499,9 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.sm,
   },
   tabFilterActive: {
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.primaryMuted,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.primary,
   },
   tabFilterText: {
     fontFamily: Typography.uiMedium,
@@ -509,8 +509,8 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   tabFilterTextActive: {
-    fontFamily: Typography.uiBold,
-    color: Colors.champagneLight,
+    fontFamily: Typography.uiMedium,
+    color: Colors.primary,
   },
   rowWrapper: {
     paddingHorizontal: Spacing.md,
@@ -524,7 +524,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     flexDirection: 'row',
-    backgroundColor: '#161616',
+    backgroundColor: Colors.surface,
     paddingHorizontal: Spacing.md,
     paddingTop: Spacing.sm,
     borderTopWidth: 1,

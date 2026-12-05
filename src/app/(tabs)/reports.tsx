@@ -160,7 +160,7 @@ export default function ReportsScreen() {
           </View>
         ) : (
           <View style={styles.emptyCard}>
-            <Ionicons name="checkmark-done-circle-outline" size={28} color={Colors.champagne} />
+            <Ionicons name="checkmark-done-circle-outline" size={28} color={Colors.got} />
             <Text style={styles.emptyText}>No pending receivables from anyone!</Text>
           </View>
         )}
@@ -223,17 +223,17 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xxl,
   },
   card: {
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.lg,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
     marginBottom: Spacing.md,
   },
   cardHeader: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 11,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1.1,
     marginBottom: Spacing.sm,
   },
@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 12,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1,
   },
   sectionSubtitle: {
@@ -346,15 +346,15 @@ const styles = StyleSheet.create({
     gap: Spacing.sm + 2,
   },
   rankIndex: {
-    fontFamily: Typography.brandSemiBold,
+    fontFamily: Typography.headingSemiBold,
     fontSize: 13,
-    color: Colors.champagne,
+    color: Colors.textTertiary,
     width: 24,
   },
   debtorName: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 14,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
   },
   debtorPhone: {
     fontFamily: Typography.dataRegular,

@@ -22,7 +22,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <View style={styles.container}>
       <View style={styles.iconCircle}>
-        <Ionicons name={icon} size={36} color={Colors.champagne} />
+        <Ionicons name={icon} size={36} color={Colors.textSecondary} />
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.description}>{description}</Text>
@@ -30,7 +30,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         <CustomButton
           title={actionTitle}
           onPress={onAction}
-          variant="secondary"
+          variant="primary"
           style={styles.actionBtn}
         />
       )}
@@ -49,17 +49,17 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: Colors.graphite,
-    borderWidth: 1.5,
-    borderColor: Colors.champagneBorder,
+    backgroundColor: Colors.hover,
+    borderWidth: 1,
+    borderColor: Colors.border,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: Spacing.md,
   },
   title: {
-    fontFamily: Typography.headingSemiBold,
+    fontFamily: Typography.heading,
     fontSize: 17,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     textAlign: 'center',
     marginBottom: Spacing.xs,
   },

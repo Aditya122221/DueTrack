@@ -108,9 +108,9 @@ const styles = StyleSheet.create({
   banner: {
     fontFamily: Typography.dataRegular,
     fontSize: 13,
-    color: Colors.gave,
-    backgroundColor: Colors.gaveLight,
-    borderColor: Colors.gaveBorder,
+    color: Colors.overdue,
+    backgroundColor: Colors.overdueLight,
+    borderColor: 'rgba(220, 38, 38, 0.28)',
     borderWidth: 1,
     borderRadius: BorderRadius.md,
     padding: Spacing.sm + 2,
@@ -130,8 +130,8 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
   },
   footerLink: {
-    fontFamily: Typography.uiBold,
+    fontFamily: Typography.ui,
     fontSize: 13,
-    color: Colors.champagne,
+    color: Colors.primary,
   },
 });

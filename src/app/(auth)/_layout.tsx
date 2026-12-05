@@ -11,7 +11,7 @@ export default function AuthLayout() {
     <Stack
       screenOptions={{
         headerShown: false,
-        contentStyle: { backgroundColor: Colors.obsidian },
+        contentStyle: { backgroundColor: Colors.background },
         animation: 'slide_from_right',
       }}
     >

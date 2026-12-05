@@ -35,8 +35,8 @@ export const NetBalanceCard: React.FC = () => {
             <Text
               style={[
                 styles.statusPillText,
-                isPositive && { color: Colors.champagneLight },
-                isNegative && { color: Colors.gave },
+                isPositive && { color: Colors.got },
+                isNegative && { color: Colors.pending },
                 isSettled && { color: Colors.textSecondary },
               ]}
             >
@@ -95,20 +95,20 @@ const styles = StyleSheet.create({
   cardContainer: {
     marginHorizontal: Spacing.md,
     marginTop: Spacing.md,
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
     overflow: 'hidden',
-    shadowColor: Colors.champagne,
+    shadowColor: Colors.sidebar,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.06,
     shadowRadius: 12,
-    elevation: 4,
+    elevation: 2,
   },
   goldTopAccent: {
     height: 3,
-    backgroundColor: Colors.champagne,
+    backgroundColor: Colors.sidebar,
     width: '100%',
   },
   innerContent: {
@@ -121,9 +121,9 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xs,
   },
   sectionCaption: {
-    fontFamily: Typography.headingSemiBold,
+    fontFamily: Typography.headingSemiBold, // Card headings 600
     fontSize: 11,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
@@ -134,15 +134,15 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   statusPositive: {
-    backgroundColor: Colors.champagneMuted,
-    borderColor: Colors.champagneBorder,
+    backgroundColor: Colors.gotLight,
+    borderColor: Colors.gotBorder,
   },
   statusNegative: {
-    backgroundColor: Colors.gaveLight,
-    borderColor: Colors.gaveBorder,
+    backgroundColor: Colors.pendingLight,
+    borderColor: 'rgba(217, 119, 6, 0.35)',
   },
   statusSettled: {
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.hover,
     borderColor: Colors.border,
   },
   statusPillText: {
@@ -158,20 +158,20 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   currencySymbol: {
-    fontFamily: Typography.brand,
+    fontFamily: Typography.brand, // Financial amounts 700
     fontSize: 24,
-    color: Colors.champagneLight,
+    color: Colors.textPrimary,
     marginRight: 4,
   },
   balanceAmount: {
     fontFamily: Typography.brand,
     fontSize: 36,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     letterSpacing: -0.5,
   },
   splitRow: {
     flexDirection: 'row',
-    backgroundColor: Colors.surfaceInput,
+    backgroundColor: Colors.hover,
     borderRadius: BorderRadius.md,
     paddingVertical: Spacing.sm + 2,
     paddingHorizontal: Spacing.sm,

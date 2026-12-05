@@ -271,7 +271,7 @@ export const AnimatedSplash: React.FC<AnimatedSplashProps> = ({
         },
       ]}
     >
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
       {/* Tap anywhere to skip if ready */}
       <TouchableOpacity
@@ -396,7 +396,7 @@ export const AnimatedSplash: React.FC<AnimatedSplashProps> = ({
             <Ionicons
               name="shield-checkmark"
               size={13}
-              color={Colors.champagne}
+              color={Colors.primary}
               style={{ marginRight: 6 }}
             />
             <Text
@@ -430,7 +430,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    backgroundColor: Colors.obsidian,
+    backgroundColor: Colors.background,
     zIndex: 99999,
   },
   touchableArea: {
@@ -476,27 +476,27 @@ const styles = StyleSheet.create({
     width: 140,
     height: 140,
     borderRadius: 70,
-    backgroundColor: Colors.champagneMuted,
-    shadowColor: Colors.champagne,
+    backgroundColor: Colors.hover,
+    shadowColor: Colors.sidebar,
     shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.6,
+    shadowOpacity: 0.12,
     shadowRadius: 28,
-    elevation: 12,
+    elevation: 4,
   },
   logoFrame: {
     width: 130,
     height: 130,
     borderRadius: 36,
-    backgroundColor: 'rgba(41, 41, 41, 0.75)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(198, 165, 107, 0.45)',
+    backgroundColor: Colors.surface,
+    borderWidth: 1,
+    borderColor: Colors.border,
     justifyContent: 'center',
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 12 },
-    shadowOpacity: 0.5,
+    shadowColor: Colors.sidebar,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.08,
     shadowRadius: 18,
-    elevation: 10,
+    elevation: 4,
   },
   logoImage: {
     width: 95,
@@ -515,20 +515,20 @@ const styles = StyleSheet.create({
   },
   goldLine: {
     height: 1.5,
-    backgroundColor: Colors.champagne,
-    opacity: 0.6,
+    backgroundColor: Colors.sidebar,
+    opacity: 0.35,
     borderRadius: 1,
   },
   dividerDiamond: {
     position: 'absolute',
     width: 5,
     height: 5,
-    backgroundColor: Colors.champagneLight,
+    backgroundColor: Colors.primary,
     transform: [{ rotate: '45deg' }],
   },
   tagline: {
     fontSize: 11,
-    color: Colors.champagneLight,
+    color: Colors.textPrimary,
     letterSpacing: 3.5,
     textAlign: 'center',
     fontWeight: '700',
@@ -551,18 +551,18 @@ const styles = StyleSheet.create({
   progressTrack: {
     width: 140,
     height: 3,
-    backgroundColor: 'rgba(255, 255, 255, 0.08)',
+    backgroundColor: Colors.border,
     borderRadius: 2,
     overflow: 'hidden',
     marginBottom: 12,
   },
   progressFill: {
     height: '100%',
-    backgroundColor: Colors.champagne,
+    backgroundColor: Colors.primary,
     borderRadius: 2,
-    shadowColor: Colors.champagne,
+    shadowColor: Colors.primary,
     shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
+    shadowOpacity: 0.35,
     shadowRadius: 4,
   },
   statusText: {
@@ -574,17 +574,17 @@ const styles = StyleSheet.create({
   securityBadge: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(198, 165, 107, 0.08)',
+    backgroundColor: Colors.hover,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(198, 165, 107, 0.22)',
+    borderColor: Colors.border,
     marginBottom: 10,
   },
   securityText: {
     fontSize: 9.5,
-    color: Colors.champagneLight,
+    color: Colors.textSecondary,
     letterSpacing: 1.2,
     fontWeight: '600',
   },

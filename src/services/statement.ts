@@ -151,17 +151,17 @@ export const exportLedgerPdf = async (
         day: 'numeric',
         year: 'numeric',
       });
-      const color = isGave ? '#E06D53' : '#4EBA87';
+      const color = isGave ? '#DC2626' : '#16A34A';
       const typeLabel = isGave ? 'YOU GAVE' : 'YOU GOT';
 
       return `
-        <tr style="border-bottom: 1px solid #292929;">
-          <td style="padding: 12px 8px; font-size: 13px; color: #A9A398;">${formattedDate}</td>
-          <td style="padding: 12px 8px; font-size: 13px; color: #F5F1E8; font-weight: 500;">
+        <tr style="border-bottom: 1px solid #E5E7EB;">
+          <td style="padding: 12px 8px; font-size: 13px; color: #6B7280;">${formattedDate}</td>
+          <td style="padding: 12px 8px; font-size: 13px; color: #111827; font-weight: 400;">
             ${t.note || (isGave ? 'Money given' : 'Payment received')}
           </td>
           <td style="padding: 12px 8px; font-size: 12px; font-weight: 600; color: ${color};">
-            <span style="background: ${isGave ? 'rgba(224,109,83,0.15)' : 'rgba(78,186,135,0.15)'}; padding: 4px 8px; border-radius: 4px;">
+            <span style="background: ${isGave ? 'rgba(220,38,38,0.10)' : 'rgba(22,163,74,0.10)'}; padding: 4px 8px; border-radius: 4px;">
               ${typeLabel}
             </span>
           </td>
@@ -182,11 +182,11 @@ export const exportLedgerPdf = async (
         <meta charset="utf-8" />
         <title>DueTrack Statement - ${contact.name}</title>
         <style>
-          @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700&family=Sora:wght@600;700&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
           body {
-            font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-            background-color: #171717;
-            color: #F5F1E8;
+            font-family: 'Manrope', -apple-system, sans-serif;
+            background-color: #F8FAFC;
+            color: #111827;
             margin: 0;
             padding: 36px;
           }
@@ -194,7 +194,7 @@ export const exportLedgerPdf = async (
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #C6A56B;
+            border-bottom: 2px solid #111827;
             padding-bottom: 20px;
             margin-bottom: 24px;
           }
@@ -205,26 +205,26 @@ export const exportLedgerPdf = async (
           }
           .tagline {
             font-size: 11px;
-            color: #A9A398;
+            color: #6B7280;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-top: 4px;
           }
           .card {
-            background-color: #242424;
-            border: 1px solid #333333;
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
           }
           .balance-badge {
             display: inline-block;
-            background-color: rgba(198, 165, 107, 0.15);
-            border: 1px solid #C6A56B;
-            color: #C6A56B;
+            background-color: #EEF2FF;
+            border: 1px solid #4F46E5;
+            color: #4F46E5;
             padding: 6px 14px;
             border-radius: 20px;
-            font-weight: 700;
+            font-weight: 600;
             font-size: 14px;
           }
           table {
@@ -236,17 +236,17 @@ export const exportLedgerPdf = async (
             text-align: left;
             padding: 10px 8px;
             font-size: 11px;
-            color: #C6A56B;
+            color: #6B7280;
             text-transform: uppercase;
             letter-spacing: 0.8px;
-            border-bottom: 1px solid #333333;
+            border-bottom: 1px solid #E5E7EB;
           }
           .footer {
             margin-top: 40px;
             text-align: center;
             font-size: 11px;
-            color: #736E66;
-            border-top: 1px solid #292929;
+            color: #6B7280;
+            border-top: 1px solid #E5E7EB;
             padding-top: 16px;
           }
         </style>
@@ -255,10 +255,10 @@ export const exportLedgerPdf = async (
         <div class="header">
           <div>
             <img class="logo" src="${logoSrc}" alt="" />
-            <div class="tagline">Luxury Private Debt & Ledger Statement</div>
+            <div class="tagline">Private Debt & Ledger Statement</div>
           </div>
           <div style="text-align: right;">
-            <div style="font-size: 12px; color: #A9A398;">Statement Date</div>
+            <div style="font-size: 12px; color: #6B7280;">Statement Date</div>
             <div style="font-size: 14px; font-weight: 600;">${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}</div>
           </div>
         </div>
@@ -266,9 +266,9 @@ export const exportLedgerPdf = async (
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <div>
-              <div style="font-size: 12px; color: #A9A398; text-transform: uppercase;">Account Holder</div>
-              <div style="font-size: 20px; font-weight: 700; margin-top: 4px; color: #F5F1E8;">${contact.name}</div>
-              <div style="font-size: 13px; color: #A9A398; margin-top: 2px;">
+              <div style="font-size: 12px; color: #6B7280; text-transform: uppercase;">Account Holder</div>
+              <div style="font-size: 20px; font-weight: 700; margin-top: 4px; color: #111827;">${contact.name}</div>
+              <div style="font-size: 13px; color: #6B7280; margin-top: 2px;">
                 ${contact.phone ? `Phone: ${contact.phone}` : ''}
               </div>
             </div>
@@ -278,7 +278,7 @@ export const exportLedgerPdf = async (
           </div>
         </div>
 
-        <div style="font-size: 14px; font-weight: 700; color: #C6A56B; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
+        <div style="font-size: 14px; font-weight: 600; color: #111827; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
           Transaction Ledger (${transactions.length} records)
         </div>
 

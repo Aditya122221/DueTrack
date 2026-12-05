@@ -16,18 +16,18 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
-          backgroundColor: '#161616',
-          borderTopColor: 'rgba(245, 241, 232, 0.08)',
+          backgroundColor: Colors.surface,
+          borderTopColor: Colors.border,
           borderTopWidth: 1,
           // Include safe-area so the bar clears Android/iOS system nav buttons
           height: TAB_BAR_CONTENT_HEIGHT + bottomPad,
           paddingBottom: bottomPad,
           paddingTop: 8,
         },
-        tabBarActiveTintColor: Colors.champagne,
+        tabBarActiveTintColor: Colors.primary,
         tabBarInactiveTintColor: Colors.textTertiary,
         tabBarLabelStyle: {
-          fontFamily: Typography.uiMedium,
+          fontFamily: Typography.uiMedium, // Navigation 500
           fontSize: 11,
         },
       }}

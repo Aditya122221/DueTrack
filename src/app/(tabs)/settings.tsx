@@ -35,7 +35,7 @@ export default function SettingsScreen() {
       >
         <View style={styles.sectionCard}>
           <View style={styles.sectionTitleRow}>
-            <Ionicons name="person-circle-outline" size={18} color={Colors.champagne} />
+            <Ionicons name="person-circle-outline" size={18} color={Colors.textSecondary} />
             <Text style={styles.sectionTitle}>ACCOUNT</Text>
           </View>
           <Text style={styles.accountName}>{user?.name || 'Signed in'}</Text>
@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.xxl,
   },
   sectionCard: {
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.lg,
     padding: Spacing.md,
     borderWidth: 1,
@@ -82,19 +82,19 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 12,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1.1,
   },
   accountName: {
-    fontFamily: Typography.headingSemiBold,
+    fontFamily: Typography.heading,
     fontSize: 18,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     marginTop: Spacing.sm,
   },
   accountPhone: {
-    fontFamily: Typography.data,
+    fontFamily: Typography.dataRegular,
     fontSize: 14,
-    color: Colors.champagneLight,
+    color: Colors.textSecondary,
     marginTop: 2,
   },
   sectionDescription: {

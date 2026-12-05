@@ -152,7 +152,7 @@ export default function ShareEntryScreen() {
               }}
               multiline
               textAlignVertical="top"
-              selectionColor={Colors.champagne}
+              selectionColor={Colors.primary}
               style={styles.messageInput}
             />
           </View>
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   sectionLabel: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 11,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1,
     marginBottom: 4,
   },
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.card,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
     padding: Spacing.md,
     marginBottom: Spacing.lg,
     minHeight: 180,
@@ -264,7 +264,7 @@ const styles = StyleSheet.create({
     fontFamily: Typography.dataRegular,
     fontSize: 15,
     lineHeight: 22,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     minHeight: 150,
     padding: 0,
   },

@@ -243,7 +243,7 @@ export default function AddTransactionScreen() {
                 }}
                 keyboardType="decimal-pad"
                 autoFocus
-                selectionColor={Colors.champagne}
+                selectionColor={Colors.primary}
                 style={styles.bigAmountInput}
               />
             </View>
@@ -256,7 +256,7 @@ export default function AddTransactionScreen() {
             placeholder="e.g. Dinner bill, concert ticket, rental share"
             value={note}
             onChangeText={setNote}
-            leftIcon={<Ionicons name="chatbubble-outline" size={18} color={Colors.champagne} />}
+            leftIcon={<Ionicons name="chatbubble-outline" size={18} color={Colors.textSecondary} />}
           />
 
           <CustomButton
@@ -358,13 +358,13 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     padding: Spacing.md,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
     marginBottom: Spacing.md,
   },
   amountCardCaption: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 11,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1,
   },
   bigAmountRow: {

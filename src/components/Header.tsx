@@ -51,7 +51,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
-            <Ionicons name="chevron-back" size={24} color={Colors.warmIvory} />
+            <Ionicons name="chevron-back" size={24} color={Colors.textPrimary} />
           </TouchableOpacity>
         )}
         {onTitlePress ? (
@@ -83,9 +83,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.md,
     paddingTop: Spacing.sm,
     paddingBottom: Spacing.md,
-    backgroundColor: Colors.obsidian,
+    backgroundColor: Colors.background,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.divider,
+    borderBottomColor: Colors.border,
   },
   leftRow: {
     flexDirection: 'row',
@@ -104,9 +104,9 @@ const styles = StyleSheet.create({
     height: 44,
   },
   customTitle: {
-    fontFamily: Typography.heading,
+    fontFamily: Typography.heading, // Page headings 700
     fontSize: 20,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
   },
   subtitle: {
     fontFamily: Typography.dataRegular,

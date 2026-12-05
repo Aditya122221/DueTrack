@@ -75,10 +75,11 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
   const getIconColor = () => {
     switch (variant) {
       case 'primary':
-        return Colors.obsidian;
+        return Colors.textOnPrimary;
       case 'secondary':
+        return Colors.textPrimary;
       case 'outline':
-        return Colors.champagne;
+        return Colors.primary;
       default:
         return '#FFFFFF';
     }
@@ -100,7 +101,10 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
       activeOpacity={0.8}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={variant === 'primary' ? Colors.obsidian : Colors.champagne} />
+        <ActivityIndicator
+          size="small"
+          color={variant === 'primary' ? Colors.textOnPrimary : Colors.primary}
+        />
       ) : (
         <>
           {icon && (
@@ -131,22 +135,22 @@ const styles = StyleSheet.create({
     minHeight: 48,
   },
   primary: {
-    backgroundColor: Colors.champagne,
-    shadowColor: Colors.champagne,
+    backgroundColor: Colors.primary,
+    shadowColor: Colors.primary,
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.18,
     shadowRadius: 6,
     elevation: 3,
   },
   secondary: {
-    backgroundColor: Colors.graphite,
+    backgroundColor: Colors.surface,
     borderWidth: 1,
-    borderColor: Colors.borderLight,
+    borderColor: Colors.border,
   },
   outline: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: Colors.champagne,
+    borderColor: Colors.primary,
   },
   gave: {
     backgroundColor: Colors.gave,
@@ -155,26 +159,26 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.got,
   },
   danger: {
-    backgroundColor: 'rgba(224, 109, 83, 0.2)',
+    backgroundColor: Colors.overdueLight,
     borderWidth: 1,
-    borderColor: Colors.gave,
+    borderColor: Colors.overdue,
   },
   disabled: {
     opacity: 0.45,
   },
   textBase: {
-    fontFamily: Typography.uiBold,
+    fontFamily: Typography.ui, // Buttons 600
     fontSize: 14,
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
   },
   textPrimary: {
-    color: Colors.obsidian,
+    color: Colors.textOnPrimary,
   },
   textSecondary: {
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
   },
   textOutline: {
-    color: Colors.champagne,
+    color: Colors.primary,
   },
   textWhite: {
     color: '#FFFFFF',

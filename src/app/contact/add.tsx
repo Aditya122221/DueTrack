@@ -157,7 +157,7 @@ export default function AddContactScreen() {
               if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
             }}
             error={errors.name}
-            leftIcon={<Ionicons name="person-outline" size={18} color={Colors.champagne} />}
+            leftIcon={<Ionicons name="person-outline" size={18} color={Colors.textSecondary} />}
           />
 
           <CustomInput
@@ -170,7 +170,7 @@ export default function AddContactScreen() {
             }}
             error={errors.phone}
             keyboardType="phone-pad"
-            leftIcon={<Ionicons name="call-outline" size={18} color={Colors.champagne} />}
+            leftIcon={<Ionicons name="call-outline" size={18} color={Colors.textSecondary} />}
           />
 
           <View style={styles.buttonContainer}>

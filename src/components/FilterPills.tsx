@@ -95,17 +95,17 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   activePill: {
-    backgroundColor: Colors.champagneMuted,
-    borderColor: Colors.champagne,
+    backgroundColor: Colors.primaryMuted,
+    borderColor: Colors.primary,
   },
   pillText: {
-    fontFamily: Typography.uiMedium,
+    fontFamily: Typography.uiMedium, // Navigation 500
     fontSize: 12,
     color: Colors.textSecondary,
   },
   activePillText: {
-    color: Colors.champagneLight,
-    fontFamily: Typography.uiBold,
+    color: Colors.primary,
+    fontFamily: Typography.uiMedium,
   },
   badge: {
     paddingHorizontal: 6,
@@ -113,20 +113,20 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.full,
   },
   inactiveBadge: {
-    backgroundColor: Colors.surfaceInput,
+    backgroundColor: Colors.hover,
   },
   activeBadge: {
-    backgroundColor: Colors.champagne,
+    backgroundColor: Colors.primary,
   },
   badgeText: {
-    fontFamily: Typography.uiBold,
+    fontFamily: Typography.uiMedium,
     fontSize: 10,
   },
   inactiveBadgeText: {
     color: Colors.textSecondary,
   },
   activeBadgeText: {
-    color: Colors.obsidian,
+    color: Colors.textOnPrimary,
   },
 });
 

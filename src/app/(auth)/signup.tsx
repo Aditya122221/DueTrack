@@ -64,7 +64,7 @@ export default function SignUpScreen() {
         autoCapitalize="words"
         autoComplete="name"
         textContentType="name"
-        leftIcon={<Ionicons name="person-outline" size={18} color={Colors.champagne} />}
+        leftIcon={<Ionicons name="person-outline" size={18} color={Colors.textSecondary} />}
       />
       <CustomInput
         label="Phone number"
@@ -78,7 +78,7 @@ export default function SignUpScreen() {
         keyboardType="phone-pad"
         autoComplete="tel"
         textContentType="telephoneNumber"
-        leftIcon={<Ionicons name="call-outline" size={18} color={Colors.champagne} />}
+        leftIcon={<Ionicons name="call-outline" size={18} color={Colors.textSecondary} />}
       />
       <PasswordInput
         label="Password"

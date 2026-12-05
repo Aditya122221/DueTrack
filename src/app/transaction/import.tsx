@@ -124,7 +124,7 @@ export default function ImportEntriesScreen() {
               autoCapitalize="none"
               autoCorrect={false}
               textAlignVertical="top"
-              selectionColor={Colors.champagne}
+              selectionColor={Colors.primary}
               style={styles.editor}
             />
           </View>
@@ -132,7 +132,7 @@ export default function ImportEntriesScreen() {
           {error ? <Text style={styles.errorText}>{error}</Text> : null}
 
           <TouchableOpacity style={styles.exampleBtn} onPress={handleFillExample}>
-            <Ionicons name="code-slash-outline" size={14} color={Colors.champagne} />
+            <Ionicons name="code-slash-outline" size={14} color={Colors.textSecondary} />
             <Text style={styles.exampleText}>Insert example</Text>
           </TouchableOpacity>
 
@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.card,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
-    borderColor: Colors.champagneBorder,
+    borderColor: Colors.border,
     padding: Spacing.md,
     minHeight: 260,
   },
@@ -197,14 +197,14 @@ const styles = StyleSheet.create({
     fontFamily: Typography.dataRegular,
     fontSize: 13,
     lineHeight: 20,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     minHeight: 230,
     padding: 0,
   },
   errorText: {
     fontFamily: Typography.dataRegular,
     fontSize: 12,
-    color: Colors.gave,
+    color: Colors.overdue,
     marginTop: Spacing.sm,
   },
   exampleBtn: {
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   exampleText: {
     fontFamily: Typography.uiMedium,
     fontSize: 13,
-    color: Colors.champagne,
+    color: Colors.primary,
   },
   submitBtn: {
     marginTop: Spacing.lg,

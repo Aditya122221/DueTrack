@@ -111,17 +111,17 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: Colors.graphite,
-    borderWidth: 1.5,
-    borderColor: Colors.champagneBorder,
+    backgroundColor: Colors.hover,
+    borderWidth: 1,
+    borderColor: Colors.border,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: Spacing.sm + 2,
   },
   avatarText: {
-    fontFamily: Typography.brandSemiBold,
+    fontFamily: Typography.headingSemiBold,
     fontSize: 14,
-    color: Colors.champagne,
+    color: Colors.textPrimary,
     letterSpacing: 0.5,
   },
   infoCol: {
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   name: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 15,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
   },
   dateText: {
     fontFamily: Typography.dataRegular,

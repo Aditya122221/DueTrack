@@ -78,7 +78,7 @@ export default function LedgerHomeScreen() {
           }}
           activeOpacity={0.8}
         >
-          <Ionicons name="person-add-outline" size={16} color={Colors.obsidian} />
+          <Ionicons name="person-add-outline" size={16} color={Colors.textOnPrimary} />
           <Text style={styles.primaryActionText}>Add Friend</Text>
         </TouchableOpacity>
       </View>
@@ -93,7 +93,7 @@ export default function LedgerHomeScreen() {
             placeholderTextColor={Colors.textTertiary}
             value={searchQuery}
             onChangeText={setSearchQuery}
-            selectionColor={Colors.champagne}
+            selectionColor={Colors.primary}
           />
           {searchQuery ? (
             <TouchableOpacity onPress={() => setSearchQuery('')}>
@@ -161,8 +161,8 @@ export default function LedgerHomeScreen() {
           <RefreshControl
             refreshing={isLoading}
             onRefresh={refreshData}
-            tintColor={Colors.champagne}
-            colors={[Colors.champagne]}
+            tintColor={Colors.primary}
+            colors={[Colors.primary]}
           />
         }
       />
@@ -173,7 +173,7 @@ export default function LedgerHomeScreen() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: Colors.obsidian,
+    backgroundColor: Colors.background,
   },
   listContent: {
     paddingBottom: Spacing.xl,
@@ -192,16 +192,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: Colors.champagne,
+    backgroundColor: Colors.primary,
     paddingVertical: 12,
     borderRadius: BorderRadius.md,
     gap: 8,
   },
   primaryActionText: {
-    fontFamily: Typography.uiBold,
+    fontFamily: Typography.ui, // Buttons 600
     fontSize: 13,
-    color: Colors.obsidian,
-    letterSpacing: 0.5,
+    color: Colors.textOnPrimary,
+    letterSpacing: 0.3,
   },
   searchContainer: {
     paddingHorizontal: Spacing.md,
@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.card,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: Typography.data,
     fontSize: 14,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
   },
   listHeaderRow: {
     flexDirection: 'row',
@@ -235,7 +235,7 @@ const styles = StyleSheet.create({
   listSectionTitle: {
     fontFamily: Typography.headingSemiBold,
     fontSize: 11,
-    color: Colors.champagne,
+    color: Colors.textSecondary,
     letterSpacing: 1.1,
   },
   listCountText: {

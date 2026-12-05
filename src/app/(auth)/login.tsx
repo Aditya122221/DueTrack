@@ -59,7 +59,7 @@ export default function LoginScreen() {
         keyboardType="phone-pad"
         autoComplete="tel"
         textContentType="telephoneNumber"
-        leftIcon={<Ionicons name="call-outline" size={18} color={Colors.champagne} />}
+        leftIcon={<Ionicons name="call-outline" size={18} color={Colors.textSecondary} />}
       />
       <PasswordInput
         label="Password"

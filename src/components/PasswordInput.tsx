@@ -34,7 +34,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
       autoCapitalize="none"
       autoCorrect={false}
       textContentType={textContentType}
-      leftIcon={<Ionicons name="lock-closed-outline" size={18} color={Colors.champagne} />}
+      leftIcon={<Ionicons name="lock-closed-outline" size={18} color={Colors.textSecondary} />}
       rightIcon={
         <TouchableOpacity
           onPress={() => setVisible((current) => !current)}

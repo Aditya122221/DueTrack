@@ -42,7 +42,7 @@ export const CustomInput: React.FC<CustomInputProps> = ({
           placeholderTextColor={Colors.textTertiary}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          selectionColor={Colors.champagne}
+          selectionColor={Colors.primary}
           {...props}
           style={[styles.input, props.style]}
         />
@@ -60,7 +60,7 @@ const styles = StyleSheet.create({
   label: {
     fontFamily: Typography.uiMedium,
     fontSize: 12,
-    color: Colors.champagneLight,
+    color: Colors.textSecondary,
     marginBottom: 6,
     letterSpacing: 0.5,
     textTransform: 'uppercase',
@@ -68,7 +68,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.surfaceInput,
+    backgroundColor: Colors.surface,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
     borderColor: Colors.border,
@@ -76,17 +76,17 @@ const styles = StyleSheet.create({
     height: 48,
   },
   focused: {
-    borderColor: Colors.champagne,
-    backgroundColor: '#262626',
+    borderColor: Colors.primary,
+    backgroundColor: Colors.surface,
   },
   errorBorder: {
-    borderColor: Colors.gave,
+    borderColor: Colors.overdue,
   },
   input: {
     flex: 1,
     fontFamily: Typography.data,
     fontSize: 15,
-    color: Colors.warmIvory,
+    color: Colors.textPrimary,
     height: '100%',
   },
   iconLeft: {
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   errorText: {
     fontFamily: Typography.dataRegular,
     fontSize: 11,
-    color: Colors.gave,
+    color: Colors.overdue,
     marginTop: 4,
   },
 });
