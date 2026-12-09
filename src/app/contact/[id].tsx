@@ -8,6 +8,7 @@ import {
   Alert,
   ActivityIndicator,
   Platform,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router } from 'expo-router';
@@ -19,6 +20,7 @@ import { Colors, Typography, Spacing, BorderRadius } from '../../constants/theme
 import { useAuth } from '../../context/AuthContext';
 import { useLedger } from '../../context/LedgerContext';
 import { sharePaymentReminder, MissingPhoneError, PaymentReminderInput } from '../../services/paymentReminder';
+import { exportLedgerPdf } from '../../services/statement';
 import { ReminderImageCapture } from '../../components/ReminderImageCapture';
 
 function notify(title: string, message: string) {
@@ -29,9 +31,13 @@ function notify(title: string, message: string) {
   Alert.alert(title, message);
 }
 
+const COMPACT_ACTION_BREAKPOINT = 480;
+
 export default function ContactDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const isCompactActions = width < COMPACT_ACTION_BREAKPOINT;
   const { user } = useAuth();
   const {
     contacts,
@@ -42,6 +48,7 @@ export default function ContactDetailScreen() {
 
   const [activeTab, setActiveTab] = useState<'ALL' | 'GAVE' | 'GOT'>('ALL');
   const [sharingReminder, setSharingReminder] = useState(false);
+  const [exportingPdf, setExportingPdf] = useState(false);
   const [captureInput, setCaptureInput] = useState<PaymentReminderInput | null>(null);
   const [captureAttempt, setCaptureAttempt] = useState(0);
   const captureWait = useRef<{
@@ -99,6 +106,22 @@ export default function ContactDetailScreen() {
       pathname: '/transaction/import',
       params: { contactId: contact.id },
     });
+  };
+
+  const handleDownloadPdf = async () => {
+    if (exportingPdf) return;
+    triggerHaptic();
+    setExportingPdf(true);
+    try {
+      const result = await exportLedgerPdf(contact, contactTransactions, currency.symbol);
+      if (result === 'downloaded') {
+        notify('PDF downloaded', `Statement for ${contact.name} saved to your downloads.`);
+      }
+    } catch {
+      notify('Unable to export', 'Could not generate the PDF statement. Please try again.');
+    } finally {
+      setExportingPdf(false);
+    }
   };
 
   const captureNativeImage = (input: PaymentReminderInput) =>
@@ -228,7 +251,11 @@ export default function ContactDetailScreen() {
         <View style={styles.actionRow}>
           {isOwed ? (
             <TouchableOpacity
-              style={[styles.exportPillBtn, sharingReminder && styles.pillBusy]}
+              style={[
+                styles.exportPillBtn,
+                isCompactActions && styles.exportPillBtnStacked,
+                sharingReminder && styles.pillBusy,
+              ]}
               onPress={handleShareWhatsApp}
               disabled={sharingReminder}
               activeOpacity={0.8}
@@ -240,12 +267,58 @@ export default function ContactDetailScreen() {
               ) : (
                 <Ionicons name="logo-whatsapp" size={16} color="#25D366" />
               )}
-              <Text style={styles.exportPillText}>WhatsApp</Text>
+              <Text
+                style={[
+                  styles.exportPillText,
+                  isCompactActions && styles.exportPillTextStacked,
+                ]}
+              >
+                WhatsApp
+              </Text>
             </TouchableOpacity>
           ) : null}
-          <TouchableOpacity style={styles.exportPillBtn} onPress={handleImportJson}>
+          <TouchableOpacity
+            style={[
+              styles.exportPillBtn,
+              isCompactActions && styles.exportPillBtnStacked,
+              exportingPdf && styles.pillBusy,
+            ]}
+            onPress={handleDownloadPdf}
+            disabled={exportingPdf}
+            activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityLabel="Download PDF statement of all entries"
+          >
+            {exportingPdf ? (
+              <ActivityIndicator size="small" color={Colors.warmIvory} />
+            ) : (
+              <Ionicons name="document-text-outline" size={15} color={Colors.warmIvory} />
+            )}
+            <Text
+              style={[
+                styles.exportPillText,
+                isCompactActions && styles.exportPillTextStacked,
+              ]}
+            >
+              Download PDF
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.exportPillBtn,
+              isCompactActions && styles.exportPillBtnStacked,
+            ]}
+            onPress={handleImportJson}
+          >
             <Ionicons name="code-slash-outline" size={15} color={Colors.warmIvory} />
-            <Text style={styles.exportPillText}>Import JSON</Text>
+            <Text
+              style={[
+                styles.exportPillText,
+                isCompactActions && styles.exportPillTextStacked,
+              ]}
+            >
+              Import JSON
+            </Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -474,10 +547,22 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     gap: 6,
   },
+  exportPillBtnStacked: {
+    flexDirection: 'column',
+    paddingVertical: 8,
+    paddingHorizontal: Spacing.xs,
+    gap: 4,
+    minHeight: 52,
+  },
   exportPillText: {
     fontFamily: Typography.uiMedium,
     fontSize: 12,
     color: Colors.warmIvory,
+  },
+  exportPillTextStacked: {
+    fontSize: 10,
+    textAlign: 'center',
+    lineHeight: 13,
   },
   pillBusy: {
     opacity: 0.7,

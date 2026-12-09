@@ -243,8 +243,11 @@ export default function AddTransactionScreen() {
                 }}
                 keyboardType="decimal-pad"
                 autoFocus
-                selectionColor={Colors.primary}
-                style={styles.bigAmountInput}
+                selectionColor={isGave ? Colors.gave : Colors.got}
+                style={[
+                  styles.bigAmountInput,
+                  { color: isGave ? Colors.gave : Colors.got },
+                ]}
               />
             </View>
             {errors.amount ? <Text style={styles.errorText}>{errors.amount}</Text> : null}
@@ -384,7 +387,6 @@ const styles = StyleSheet.create({
     fontFamily: Typography.brand,
     fontSize: 28,
     lineHeight: 36,
-    color: '#FFFFFF',
     paddingVertical: Platform.OS === 'android' ? 4 : 8,
     minHeight: 44,
   },
