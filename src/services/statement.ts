@@ -1,6 +1,4 @@
-import { Asset } from 'expo-asset';
 import * as FileSystem from 'expo-file-system/legacy';
-import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import * as Linking from 'expo-linking';
 import { Platform } from 'react-native';
@@ -74,41 +72,6 @@ export const openSmsWithMessage = async (phone: string | undefined, text: string
   await Linking.openURL(url);
 };
 
-async function logoDataUri(): Promise<string> {
-  const asset = Asset.fromModule(require('../../assets/logo.png'));
-  if (!asset.localUri) {
-    await asset.downloadAsync();
-  }
-  const uri = asset.localUri ?? asset.uri;
-  if (!uri) return '';
-  if (uri.startsWith('data:')) return uri;
-
-  const fetchable =
-    uri.startsWith('http://') ||
-    uri.startsWith('https://') ||
-    uri.startsWith('blob:') ||
-    uri.startsWith('/');
-
-  if (fetchable) {
-    const absolute =
-      uri.startsWith('/') && typeof window !== 'undefined'
-        ? `${window.location.origin}${uri}`
-        : uri;
-    const response = await fetch(absolute);
-    const blob = await response.blob();
-    return await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(String(reader.result ?? ''));
-      reader.onerror = () => reject(reader.error);
-      reader.readAsDataURL(blob);
-    });
-  }
-  const base64 = await FileSystem.readAsStringAsync(uri, {
-    encoding: FileSystem.EncodingType.Base64,
-  });
-  return `data:image/png;base64,${base64}`;
-}
-
 export const generateReminderMessage = (
   contact: Contact,
   currencySymbol: string
@@ -130,26 +93,7 @@ export const sendReminderViaWhatsApp = async (
   await openWhatsAppWithMessage(contact.phone, text);
 };
 
-const escapeHtml = (value: string): string =>
-  value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-
-const formatMoney = (value: number, currencySymbol: string): string =>
-  `${currencySymbol}${Math.abs(value).toLocaleString('en-IN', {
-    maximumFractionDigits: 2,
-  })}`;
-
-const formatSignedMoney = (value: number, currencySymbol: string): string => {
-  if (value > 0) return `+${formatMoney(value, currencySymbol)}`;
-  if (value < 0) return `-${formatMoney(value, currencySymbol)}`;
-  return formatMoney(0, currencySymbol);
-};
-
-/** jsPDF core fonts are WinAnsi — map common currency glyphs to ASCII. */
+/** Standard PDF fonts are WinAnsi — map common currency glyphs to ASCII. */
 const pdfCurrencyLabel = (symbol: string): string => {
   if (symbol === '₹') return 'Rs';
   if (symbol === '€') return 'EUR';
@@ -201,15 +145,11 @@ const wrapPdfText = (
   return lines;
 };
 
-const downloadLedgerPdfInBrowser = async (
+const buildLedgerPdf = async (
   contact: Contact,
   transactions: Transaction[],
   currencySymbol: string
-): Promise<void> => {
-  if (typeof document === 'undefined') {
-    throw new Error('PDF download is unavailable in this environment.');
-  }
-
+): Promise<{ filename: string; base64: string }> => {
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib');
   const currency = pdfCurrencyLabel(currencySymbol);
   const money = (value: number) =>
@@ -479,9 +419,23 @@ const downloadLedgerPdfInBrowser = async (
     y -= rowHeight;
   });
 
-  const filename = `DueTrack-${sanitizeFilename(contact.name)}.pdf`;
-  const pdfBytes = await pdfDoc.save();
-  const blob = new Blob([Uint8Array.from(pdfBytes)], { type: 'application/pdf' });
+  return {
+    filename: `DueTrack-${sanitizeFilename(contact.name)}.pdf`,
+    base64: await pdfDoc.saveAsBase64({ dataUri: false }),
+  };
+};
+
+const downloadPdfInBrowser = (base64: string, filename: string) => {
+  if (typeof document === 'undefined') {
+    throw new Error('PDF download is unavailable in this environment.');
+  }
+
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  const blob = new Blob([bytes], { type: 'application/pdf' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
@@ -492,304 +446,62 @@ const downloadLedgerPdfInBrowser = async (
   URL.revokeObjectURL(url);
 };
 
-export type LedgerPdfExportResult = 'downloaded' | 'shared';
+const isShareDismissed = (error: unknown): boolean => {
+  const message = error instanceof Error ? error.message : String(error ?? '');
+  return /cancel|dismiss|did not share|sharing.*abort/i.test(message);
+};
+
+const sharePdfOnDevice = async (
+  base64: string,
+  filename: string,
+  contactName: string
+): Promise<'shared' | 'dismissed'> => {
+  const directory = FileSystem.cacheDirectory;
+  if (!directory) {
+    throw new Error('File storage is unavailable on this device.');
+  }
+  if (!(await Sharing.isAvailableAsync())) {
+    throw new Error('Sharing is unavailable on this device.');
+  }
+
+  const fileUri = `${directory}${filename}`;
+  await FileSystem.writeAsStringAsync(fileUri, base64, {
+    encoding: FileSystem.EncodingType.Base64,
+  });
+
+  try {
+    await Sharing.shareAsync(fileUri, {
+      UTI: 'com.adobe.pdf',
+      mimeType: 'application/pdf',
+      dialogTitle: `DueTrack Statement - ${contactName}`,
+    });
+    return 'shared';
+  } catch (error) {
+    if (isShareDismissed(error)) return 'dismissed';
+    throw error;
+  }
+};
+
+export type LedgerPdfExportResult = 'downloaded' | 'shared' | 'dismissed';
 
 export const exportLedgerPdf = async (
   contact: Contact,
   transactions: Transaction[],
   currencySymbol: string
 ): Promise<LedgerPdfExportResult> => {
-  // expo-print ignores custom HTML on web — generate and download a real PDF file.
-  if (Platform.OS === 'web') {
-    try {
-      await downloadLedgerPdfInBrowser(contact, transactions, currencySymbol);
-      return 'downloaded';
-    } catch (error) {
-      console.warn('Failed to export statement:', error);
-      throw error instanceof Error ? error : new Error('Failed to export statement');
-    }
-  }
-
-  const net = contact.net_balance || 0;
-  const totalGave = contact.total_gave || 0;
-  const totalGot = contact.total_got || 0;
-  const statusLabel =
-    net > 0
-      ? `Pending to Receive: ${formatMoney(net, currencySymbol)}`
-      : net < 0
-        ? `Pending to Pay: ${formatMoney(net, currencySymbol)}`
-        : 'Account Fully Settled';
-
-  const chronological = [...transactions].sort(
-    (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
-  );
-
-  let running = 0;
-  const rowsHtml = chronological
-    .map((t, index) => {
-      const isGave = t.type === 'GAVE';
-      const amount = Number(t.amount) || 0;
-      running += isGave ? amount : -amount;
-      const dateObj = new Date(t.date);
-      const formattedDate = dateObj.toLocaleDateString('en-GB', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric',
-      });
-      const formattedTime = dateObj.toLocaleTimeString('en-US', {
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-      const dueDate = t.due_date
-        ? new Date(t.due_date).toLocaleDateString('en-GB', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-          })
-        : '—';
-      const color = isGave ? '#DC2626' : '#16A34A';
-      const typeLabel = isGave ? 'YOU GAVE' : 'YOU GOT';
-      const note = escapeHtml(
-        t.note?.trim() || (isGave ? 'Money given' : 'Payment received')
-      );
-      const category = escapeHtml(t.category?.trim() || '—');
-      const balanceColor =
-        running > 0 ? '#DC2626' : running < 0 ? '#16A34A' : '#6B7280';
-      const balanceLabel =
-        running === 0
-          ? 'Settled'
-          : running > 0
-            ? `Owed to you ${formatMoney(running, currencySymbol)}`
-            : `You owe ${formatMoney(running, currencySymbol)}`;
-
-      return `
-        <tr style="border-bottom: 1px solid #E5E7EB;">
-          <td style="padding: 10px 8px; font-size: 12px; color: #6B7280; vertical-align: top;">${index + 1}</td>
-          <td style="padding: 10px 8px; font-size: 12px; color: #374151; vertical-align: top; white-space: nowrap;">
-            <div>${formattedDate}</div>
-            <div style="color: #9CA3AF; margin-top: 2px;">${formattedTime}</div>
-          </td>
-          <td style="padding: 10px 8px; font-size: 12px; color: #111827; vertical-align: top;">
-            <div>${note}</div>
-            <div style="color: #9CA3AF; margin-top: 2px;">Category: ${category}</div>
-          </td>
-          <td style="padding: 10px 8px; font-size: 11px; font-weight: 600; vertical-align: top;">
-            <span style="background: ${isGave ? 'rgba(220,38,38,0.10)' : 'rgba(22,163,74,0.10)'}; color: ${color}; padding: 4px 8px; border-radius: 4px;">
-              ${typeLabel}
-            </span>
-          </td>
-          <td style="padding: 10px 8px; font-size: 13px; font-weight: 700; text-align: right; color: ${color}; vertical-align: top; white-space: nowrap;">
-            ${isGave ? '+' : '-'}${formatMoney(amount, currencySymbol)}
-          </td>
-          <td style="padding: 10px 8px; font-size: 12px; color: #6B7280; vertical-align: top; white-space: nowrap;">${dueDate}</td>
-          <td style="padding: 10px 8px; font-size: 12px; font-weight: 600; text-align: right; color: ${balanceColor}; vertical-align: top;">
-            ${balanceLabel}
-          </td>
-        </tr>
-      `;
-    })
-    .join('');
-
-  const emptyRowsHtml = `
-    <tr>
-      <td colspan="7" style="padding: 24px 8px; text-align: center; color: #6B7280; font-size: 13px;">
-        No entries recorded for this contact yet.
-      </td>
-    </tr>
-  `;
-
-  const logoSrc = await logoDataUri();
-  const safeName = escapeHtml(contact.name);
-  const safePhone = contact.phone ? escapeHtml(contact.phone) : '';
-  const safeNotes = contact.notes?.trim() ? escapeHtml(contact.notes.trim()) : '';
-
-  const html = `
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="utf-8" />
-        <title>DueTrack Statement - ${safeName}</title>
-        <style>
-          @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
-          @page { margin: 18mm 14mm; }
-          body {
-            font-family: 'Manrope', -apple-system, sans-serif;
-            background-color: #F8FAFC;
-            color: #111827;
-            margin: 0;
-            padding: 28px;
-          }
-          .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #111827;
-            padding-bottom: 18px;
-            margin-bottom: 20px;
-          }
-          .logo {
-            width: 52px;
-            height: 52px;
-            object-fit: contain;
-          }
-          .tagline {
-            font-size: 11px;
-            color: #6B7280;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-top: 4px;
-          }
-          .card {
-            background-color: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 12px;
-            padding: 18px;
-            margin-bottom: 18px;
-          }
-          .summary-grid {
-            display: flex;
-            gap: 12px;
-            margin-top: 14px;
-          }
-          .summary-item {
-            flex: 1;
-            background: #F8FAFC;
-            border: 1px solid #E5E7EB;
-            border-radius: 10px;
-            padding: 10px 12px;
-          }
-          .summary-label {
-            font-size: 10px;
-            color: #6B7280;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-          }
-          .summary-value {
-            font-size: 15px;
-            font-weight: 700;
-            margin-top: 4px;
-          }
-          .balance-badge {
-            display: inline-block;
-            background-color: #EEF2FF;
-            border: 1px solid #4F46E5;
-            color: #4F46E5;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 13px;
-          }
-          table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 8px;
-            background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 12px;
-            overflow: hidden;
-          }
-          th {
-            text-align: left;
-            padding: 10px 8px;
-            font-size: 10px;
-            color: #6B7280;
-            text-transform: uppercase;
-            letter-spacing: 0.7px;
-            border-bottom: 1px solid #E5E7EB;
-            background: #F9FAFB;
-          }
-          .footer {
-            margin-top: 28px;
-            text-align: center;
-            font-size: 11px;
-            color: #6B7280;
-            border-top: 1px solid #E5E7EB;
-            padding-top: 14px;
-          }
-        </style>
-      </head>
-      <body>
-        <div class="header">
-          <div>
-            <img class="logo" src="${logoSrc}" alt="" />
-            <div class="tagline">Private Debt & Ledger Statement</div>
-          </div>
-          <div style="text-align: right;">
-            <div style="font-size: 12px; color: #6B7280;">Statement Date</div>
-            <div style="font-size: 14px; font-weight: 600;">${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">
-            <div>
-              <div style="font-size: 12px; color: #6B7280; text-transform: uppercase;">Account Holder</div>
-              <div style="font-size: 20px; font-weight: 700; margin-top: 4px; color: #111827;">${safeName}</div>
-              <div style="font-size: 13px; color: #6B7280; margin-top: 2px;">
-                ${safePhone ? `Phone: ${safePhone}` : 'No phone on file'}
-              </div>
-              ${safeNotes ? `<div style="font-size: 12px; color: #6B7280; margin-top: 6px;">Notes: ${safeNotes}</div>` : ''}
-            </div>
-            <div class="balance-badge">${statusLabel}</div>
-          </div>
-          <div class="summary-grid">
-            <div class="summary-item">
-              <div class="summary-label">Total Gave</div>
-              <div class="summary-value" style="color: #DC2626;">${formatMoney(totalGave, currencySymbol)}</div>
-            </div>
-            <div class="summary-item">
-              <div class="summary-label">Total Got</div>
-              <div class="summary-value" style="color: #16A34A;">${formatMoney(totalGot, currencySymbol)}</div>
-            </div>
-            <div class="summary-item">
-              <div class="summary-label">Net Balance</div>
-              <div class="summary-value" style="color: ${net > 0 ? '#DC2626' : net < 0 ? '#16A34A' : '#6B7280'};">
-                ${formatSignedMoney(net, currencySymbol)}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="font-size: 13px; font-weight: 600; color: #111827; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
-          All Entries (${chronological.length})
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Date & Time</th>
-              <th>Details</th>
-              <th>Type</th>
-              <th style="text-align: right;">Amount</th>
-              <th>Due Date</th>
-              <th style="text-align: right;">Balance After</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml || emptyRowsHtml}
-          </tbody>
-        </table>
-
-        <div class="footer">
-          Generated via DueTrack · ${chronological.length} entr${chronological.length === 1 ? 'y' : 'ies'}
-        </div>
-      </body>
-    </html>
-  `;
-
   try {
-    const { uri } = await Print.printToFileAsync({ html });
-    if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(uri, {
-        UTI: 'com.adobe.pdf',
-        mimeType: 'application/pdf',
-        dialogTitle: `DueTrack Statement - ${contact.name}`,
-      });
-      return 'shared';
+    const { filename, base64 } = await buildLedgerPdf(
+      contact,
+      transactions,
+      currencySymbol
+    );
+
+    if (Platform.OS === 'web') {
+      downloadPdfInBrowser(base64, filename);
+      return 'downloaded';
     }
 
-    throw new Error('Sharing is unavailable on this device.');
+    return await sharePdfOnDevice(base64, filename, contact.name);
   } catch (error) {
     console.warn('Failed to export statement:', error);
     throw error instanceof Error ? error : new Error('Failed to export statement');
